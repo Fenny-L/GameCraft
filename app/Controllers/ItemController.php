@@ -24,7 +24,7 @@ final class ItemController extends Controller
         $perPage = 15;   // chia hết cho lưới 5 cột ở màn hình rộng (3 hàng đầy)
 
         $result = $repo->paginate($filters, $page, $perPage, true);
-
+        //danh sách vật phẩm
         $this->render('items/index', [
             'title'      => 'Danh sách vật phẩm',
             'items'      => $result['rows'],
