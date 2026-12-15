@@ -12,7 +12,7 @@ final class Response
         exit;
     }
 
-    public static function html(string $body, int $status = 200): void
+    public static function html(string $body, int $status = 200): void //in ra giao dien va tra ve ma loi
     {
         http_response_code($status);
         header('Content-Type: text/html; charset=utf-8');

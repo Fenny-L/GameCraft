@@ -1,5 +1,8 @@
 <?php
 
+//truy van (-> controller)
+
+
 declare(strict_types=1);
 
 namespace App\Repositories;
@@ -63,6 +66,8 @@ final class ItemRepository
      *                         (mặc định sắp thuần theo mới cập nhật).
      * @return array{rows: array, total: int, page: int, per_page: int, pages: int}
      */
+
+    //phan trang
     public function paginate(array $filters = [], int $page = 1, int $perPage = 12, bool $onlyVisible = true): array
     {
         [$where, $params] = $this->buildFilters($filters, $onlyVisible);
@@ -70,8 +75,8 @@ final class ItemRepository
         // Chỉ nhận đúng một giá trị cố định, không ghép chuỗi từ input.
         $order = ($filters['order'] ?? '') === 'featured' ? 'featured' : 'recent';
 
-        $page    = max(1, $page);
-        $perPage = max(1, $perPage);
+        $page    = max(1, $page); //1
+        $perPage = max(1, $perPage); //10
 
         $total = (int) Database::scalar(
             "SELECT COUNT(*) FROM vat_pham v JOIN loai_vat_pham l ON l.ma_loai = v.ma_loai {$where}",
@@ -106,6 +111,7 @@ final class ItemRepository
      * $featuredCount vật phẩm nổi bật (độ hiếm cao trước) đã loại những vật
      * phẩm có ở nhóm đầu — nhờ vậy lưới 10 thẻ là 10 vật phẩm khác nhau.
      */
+    // 5 noi bat 5 moi cap nhat o trang chu
     public function featured(int $recentCount = 5, int $featuredCount = 5): array
     {
         $recentCount   = max(1, $recentCount);
@@ -338,11 +344,11 @@ final class ItemRepository
     {
         return (int) Database::scalar('SELECT COUNT(*) FROM vat_pham WHERE hien_thi = 1');
     }
-
+    //neu trong Filters co 1 key thi key do se la 1 cot truy van trong db
     private function buildFilters(array $filters, bool $onlyVisible): array
     {
-        $where  = [];
-        $params = [];
+        $where  = []; //mang chua nhung chuoi truy van
+        $params = []; //la so duoc truyen vao
 
         if ($onlyVisible) {
             $where[] = 'v.hien_thi = 1';

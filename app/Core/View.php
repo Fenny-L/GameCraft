@@ -1,11 +1,11 @@
 <?php
-
+//Render view PHP thuần: view con được nhúng vào layout(header, footer).
 declare(strict_types=1);
 
 namespace App\Core;
 
 /**
- * Render view PHP thuần: view con được nhúng vào layout.
+ * Render view PHP thuần: view con được nhúng vào layout(header, footer).
  *
  * Flash message, lỗi validate và dữ liệu cũ của form được "tiêu thụ" đúng
  * một lần khi render — nhờ vậy POST validate lỗi rồi redirect vẫn giữ được
@@ -28,8 +28,8 @@ final class View
     {
         self::$viewsPath = rtrim($path, '/\\');
     }
-
-    public static function share(string $key, mixed $value): void
+    //share: luu du lieu cho toan web (ko can session)
+    public static function share(string $key, mixed $value): void //luu gia tri cua 1 bien key
     {
         self::$shared[$key] = $value;
     }
@@ -38,7 +38,7 @@ final class View
     {
         return self::$currentState[$key] ?? $default;
     }
-
+//tra ve 1 ma html va data cua cai view do
     public static function render(string $template, array $data = [], string $layout = 'layouts/app'): string
     {
         // Tiêu thụ trạng thái một lần dùng.

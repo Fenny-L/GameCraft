@@ -1,5 +1,8 @@
 <?php
 
+//bảng định tuyến url, để url đó biết dùng controller nào và trả về file nào
+// vd:/items/2 -> url bic dùng ItemController -> trả về file show (view) dòng 27
+
 declare(strict_types=1);
 
 /**

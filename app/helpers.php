@@ -1,5 +1,5 @@
 <?php
-
+//kiểm tra và hổ trợ cho view hiển thị giao diện
 declare(strict_types=1);
 
 /**

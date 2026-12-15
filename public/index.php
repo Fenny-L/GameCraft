@@ -1,5 +1,5 @@
 <?php
-
+//tiep nhan yeu cau vao cua ung dung
 declare(strict_types=1);
 
 /**

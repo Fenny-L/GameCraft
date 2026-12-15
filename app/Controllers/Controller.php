@@ -1,7 +1,7 @@
 <?php
+//phan hoi ra giao dien trang web cua ma html tu view cua render
 
 declare(strict_types=1);
-
 namespace App\Controllers;
 
 use App\Core\ErrorPage;
@@ -10,10 +10,10 @@ use App\Core\Session;
 use App\Core\View;
 
 abstract class Controller
-{
+{ //render cua controller tra ve giao dien
     protected function render(string $template, array $data = [], string $layout = 'layouts/app', int $status = 200): void
     {
-        Response::html(View::render($template, $data, $layout), $status);
+        Response::html(View::render($template, $data, $layout), $status); //render cua view tra ve cuoi html
     }
 
     /**

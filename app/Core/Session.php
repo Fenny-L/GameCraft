@@ -47,11 +47,12 @@ final class Session
     /**
      * Ghi flash message: ['type' => 'success'|'error', 'message' => '...'].
      */
+    //Session lưu flash
     public static function flash(string $type, string $message): void
     {
         $_SESSION['_flash'][] = ['type' => $type, 'message' => $message];
     }
-
+    //lấy flash ra, hiển thị, xóa khỏi session (ko con flash)
     public static function pullFlashes(): array
     {
         $flashes = $_SESSION['_flash'] ?? [];

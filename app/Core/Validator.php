@@ -1,5 +1,6 @@
 <?php
-
+//kiem tra du lieu ben phia server
+//la bộ phương thức kiểm tra người dùng thao tác từ client cho sv kiểm tra
 declare(strict_types=1);
 
 namespace App\Core;

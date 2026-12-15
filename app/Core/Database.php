@@ -1,5 +1,5 @@
 <?php
-
+//ho tro cho truy van db
 declare(strict_types=1);
 
 namespace App\Core;
